@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Application Status - Passport Automation System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="nav"><div class="container"><div class="row"><div class="brand"><div class="logo">PA</div><h1>Passport Automation</h1></div><nav class="nav-links"><a href="/">Home</a><a href="/dashboard.html">Dashboard</a></nav></div></div></header>
+  <main class="container" style="padding:30px 0">
+    <div class="form-card" style="max-width:720px;margin:0 auto">
+      <h2>Check Application Status</h2>
+      <p style="color:var(--muted);">Enter your tracking ID to view status.</p>
+      <form id="checkForm">
+        <div class="form-field"><input id="trackingId" class="input" placeholder="Enter Tracking ID"></div>
+        <div style="display:flex;gap:12px"><button id="checkBtn" class="btn btn-primary" type="button">Check Status</button></div>
+        <div id="statusResult" style="margin-top:12px;color:var(--muted)"></div>
+      </form>
+    </div>
+  </main>
+  <script>
+    async function fetchStatusById(id){
+      const resEl = document.getElementById('statusResult');
+      if(!id){resEl.textContent='Please enter tracking ID';return}
+      resEl.textContent = 'Checking...';
+      try{
+        const res = await fetch('/api/users/status/'+encodeURIComponent(id));
+        const data = await res.json();
+        if(res.ok){
+          resEl.innerHTML = `<div style="margin-top:8px">Tracking ID: <strong>${data.trackingId}</strong><div style="margin-top:6px">Status: ${data.status==='Pending'?'<span class="badge pending">Pending</span>':data.status==='Approved'?'<span class="badge approved">Approved</span>':'<span class="badge rejected">Rejected</span>'}</div></div>`;
+        } else {
+          resEl.textContent = data.message || 'Not found';
+        }
+      }catch(err){
+        resEl.textContent = 'Error checking status';
+      }
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', ()=>{
+      const id = document.getElementById('trackingId').value.trim();
+      fetchStatusById(id);
+    });
+
+    // Auto-check if tracking query param present
+    const params = new URLSearchParams(window.location.search);
+    const tracking = params.get('tracking');
+    if(tracking){
+      document.getElementById('trackingId').value = tracking;
+      fetchStatusById(tracking);
+    }
+  </script>
+</body>
+</html>

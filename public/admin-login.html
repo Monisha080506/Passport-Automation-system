@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Login - Passport Automation System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="nav"><div class="container"><div class="row"><div class="brand"><div class="logo">PA</div><h1>Passport Automation</h1></div><nav class="nav-links"><a href="/">Home</a></nav></div></div></header>
+  <main class="container" style="padding:36px 0">
+    <div class="form-card" style="max-width:420px;margin:0 auto">
+      <h2>Admin Login</h2>
+      <form id="adminLoginForm">
+        <div class="form-field"><label>Username</label><input id="aUser" class="input" required></div>
+        <div class="form-field"><label>Password</label><input id="aPass" class="input" type="password" required></div>
+        <div style="display:flex;gap:12px;margin-top:10px"><button class="btn btn-primary" type="submit">Login</button></div>
+        <div id="aFeedback" style="margin-top:12px;color:var(--muted)"></div>
+      </form>
+    </div>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>
